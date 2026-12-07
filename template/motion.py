@@ -5,10 +5,12 @@ icon rows enter item by item; price/discount pills pop; play buttons pulse.
 A carousel becomes one video, slide after slide.
 
 Usage: python3 motion.py OUT_DIR VIDEO_NAME [VIDEO_NAME ...]   (names from VIDEOS)
+Sound: original music bed + whooshes and pops synced to the animation (audio.py).
 """
 import os, sys, shutil, subprocess
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build import SLIDES
+from audio import make_track
 
 FPS = 30
 SINGLE_S = 7.0      # one visual
@@ -56,7 +58,7 @@ JS = r"""
   });
   // big numbers / years count in softly
   document.getAnimations().forEach(a => a.pause());
-  return k;
+  return [k, document.querySelectorAll('.pill.lime').length];
 }
 """
 
@@ -91,22 +93,27 @@ def render(out, names):
             fdir = f"/tmp/frames_{vname}"
             shutil.rmtree(fdir, ignore_errors=True); os.makedirs(fdir)
             n = 0
-            for sl in slides:
+            entries, pops = [], []
+            for si, sl in enumerate(slides):
                 open("/tmp/esouk_motion.html", "w").write(SLIDES[sl])
                 pg.goto("file:///tmp/esouk_motion.html")
                 pg.wait_for_timeout(200)
                 if len(slides) > 1:
                     pg.add_style_tag(content='.foot,.count{display:none!important}')
-                pg.evaluate(JS)
+                k, npill = pg.evaluate(JS)
+                t0 = si * per
+                entries += [t0 + 0.18 + 0.11 * i for i in range(k)]
+                pops += [t0 + 0.9 + 0.11 * k + 0.16 * j for j in range(npill)]
                 for f in range(int(per * FPS)):
                     pg.evaluate(SET_T, f * 1000 / FPS)
                     pg.screenshot(path=f"{fdir}/{n:05d}.jpg", type="jpeg", quality=92)
                     n += 1
             dst = os.path.join(out, vname + ".mp4")
+            wav = f"/tmp/{vname}.wav"
+            make_track(n / FPS, entries, pops, wav)
             subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", f"{fdir}/%05d.jpg",
-                            "-f", "lavfi", "-i", "anullsrc=channel_layout=stereo:sample_rate=44100",
-                            "-shortest", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
-                            "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart", dst], check=True)
+                            "-i", wav, "-shortest", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
+                            "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", dst], check=True)
             shutil.rmtree(fdir, ignore_errors=True)
             print("ok", vname, f"{n / FPS:.1f}s", f"{os.path.getsize(dst) / 1e6:.1f} MB", flush=True)
         br.close()
