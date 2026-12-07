@@ -3,8 +3,7 @@ import os, sys
 from icons import icon
 
 ASSETS = os.path.abspath(os.path.join(os.path.dirname(__file__), "assets"))
-OUT = sys.argv[1] if len(sys.argv) > 1 else "/home/claude/gen/out"
-os.makedirs(OUT, exist_ok=True)
+OUT = sys.argv[1] if (__name__ == "__main__" and len(sys.argv) > 1) else os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "visuels")
 
 BG = {"light": "#F8FAFC", "blue": "#2563EB", "dark": "#0F172A"}
 
@@ -253,18 +252,23 @@ add("2026-12-31_57-visuel", "blue", f'''{scallop("top")}{conf}
 
 
 # ---------- render ----------
-from playwright.sync_api import sync_playwright
-only = set(sys.argv[2:])
-with sync_playwright() as p:
-    br = p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--allow-file-access-from-files"])
-    pg = br.new_page(viewport={"width": 1080, "height": 1350})
-    tmp = "/tmp/esouk_slide.html"
-    for name, html in SLIDES.items():
-        if only and name not in only:
-            continue
-        open(tmp, "w").write(html)
-        pg.goto("file://" + tmp)
-        pg.wait_for_timeout(150)
-        pg.screenshot(path=os.path.join(OUT, name + ".png"))
-        print("ok", name)
-    br.close()
+def render_png(out, only=()):
+    from playwright.sync_api import sync_playwright
+    only = set(only)
+    with sync_playwright() as p:
+        br = p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--allow-file-access-from-files"])
+        pg = br.new_page(viewport={"width": 1080, "height": 1350})
+        tmp = "/tmp/esouk_slide.html"
+        for name, html in SLIDES.items():
+            if only and name not in only:
+                continue
+            open(tmp, "w").write(html)
+            pg.goto("file://" + tmp)
+            pg.wait_for_timeout(150)
+            pg.screenshot(path=os.path.join(out, name + ".png"))
+            print("ok", name)
+        br.close()
+
+
+if __name__ == "__main__":
+    render_png(OUT, sys.argv[2:])
