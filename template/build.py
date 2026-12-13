@@ -228,6 +228,33 @@ add("2026-12-23_54-visuel", "light", f'''{logo("light")}<span class="pill lime" 
 <div style="position:absolute;left:96px;right:96px;top:1200px;display:flex;justify-content:space-between;align-items:center">
 <span style="font-size:31px;font-weight:300;color:#334155">Payés à la réception, dans N'Djamena.</span><span class="pill pblue" style="font-weight:700">esouk.shop</span></div>''')
 
+# ---------- prices re-checked on 13 Dec: ETS SALEH's 3 insulated dishes now 17 000 F ----------
+# 19 Dec v2 (51b): same carousel, ETS SALEH slide updated
+SLIDES["2026-12-19_51b-carrousel-1"] = SLIDES["2026-12-19_51-carrousel-1"]
+SLIDES["2026-12-19_51b-carrousel-2"] = SLIDES["2026-12-19_51-carrousel-2"]
+SLIDES["2026-12-19_51b-carrousel-4"] = SLIDES["2026-12-19_51-carrousel-4"]
+nm, ini, spec, ico, prod, pr = ("ETS SALEH", "ES", "Maison & cuisine", "pot", "Lot de 3 plats isothermes", "17 000 F")
+add("2026-12-19_51b-carrousel-3", "light", f'''{logo("light")}{count(3,4)}
+<div style="position:absolute;left:96px;right:96px;top:290px;height:430px;border-radius:36px;background:#DBEAFE;display:flex;align-items:center;justify-content:center">{icon(ico,260)}</div>
+<div style="position:absolute;left:150px;top:640px;width:170px;height:170px;border-radius:85px;background:#fff;border:8px solid #F8FAFC;display:flex;align-items:center;justify-content:center;font-size:56px;font-weight:700;color:#2563EB;box-shadow:0 2px 0 #E2E8F0">{ini}</div>
+<h1 style="position:absolute;left:96px;right:96px;top:850px;font-size:84px;text-transform:uppercase;white-space:nowrap">{nm}</h1>
+<span class="pill plb" style="position:absolute;left:96px;top:962px">{spec}</span>
+<div style="position:absolute;left:96px;right:96px;top:1062px;font-size:31px;color:#334155"><b style="font-weight:700;color:#0F172A">{prod}</b> · <span style="color:#2563EB;font-weight:700">{pr}</span></div>
+{foot(3,4)}''')
+
+# 23 Dec v2 (54b): gift ideas, dishes at 17 000 F, sorted by price
+gifts_b = [("pouch", "Pochette femme", "3 000 F"), ("earbuds", "Écouteurs", "3 000 F"), ("jar", "Crème de Batana", "11 000 F"),
+           ("pot", "Lot de 3 plats isothermes", "17 000 F"), ("bag", "Sac féminin", "21 000 F")]
+gl_b = "".join(f'''<div style="display:flex;align-items:center;gap:26px;background:#fff;border:2px solid #E2E8F0;border-radius:24px;padding:10px 26px 10px 10px">
+<div style="flex:0 0 84px;height:84px;border-radius:18px;background:#EFF6FF;display:flex;align-items:center;justify-content:center">{icon(i,64)}</div>
+<span style="flex:1;font-size:34px;font-weight:500">{n}</span><span style="font-size:38px;font-weight:700;color:#2563EB">{p}</span></div>''' for i, n, p in gifts_b)
+add("2026-12-23_54b-visuel", "light", f'''{logo("light")}<span class="pill lime" style="position:absolute;right:96px;top:144px">Vidéo</span>
+<div style="position:absolute;left:96px;top:262px;display:flex;align-items:center;gap:30px">{icon("gift",110)}<h1 style="font-size:84px">Idées cadeaux</h1></div>
+<p class="sub" style="position:absolute;left:96px;top:392px;font-weight:500;color:#2563EB">jusqu'à 25 000 F</p>
+<div style="position:absolute;left:96px;right:96px;top:490px;display:flex;flex-direction:column;gap:16px">{gl_b}</div>
+<div style="position:absolute;left:96px;right:96px;top:1200px;display:flex;justify-content:space-between;align-items:center">
+<span style="font-size:31px;font-weight:300;color:#334155">Payés à la réception, dans N'Djamena.</span><span class="pill pblue" style="font-weight:700">esouk.shop</span></div>''')
+
 # ---------- 25 Dec: Christmas ----------
 tree = '''<svg width="300" height="330" viewBox="0 0 300 330"><path d="M150 40l70 90h-36l66 86h-40l70 84H10l70-84H40l66-86H80z" fill="#2563EB"/><rect x="128" y="300" width="44" height="30" rx="6" fill="#0F172A"/>
 <path d="M150 0l11 24 26 3-19 17 5 26-23-13-23 13 5-26-19-17 26-3z" fill="#A3E635"/>

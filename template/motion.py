@@ -78,6 +78,9 @@ VIDEOS = {
     "2026-12-25_55-motion": ["2026-12-25_55-visuel"],
     "2026-12-26_56-motion": ["2026-12-26_56-visuel"],
     "2026-12-31_57-motion": ["2026-12-31_57-visuel"],
+    # 13 Dec update: ETS SALEH dishes now 17 000 F
+    "2026-12-19_51b-motion": [f"2026-12-19_51b-carrousel-{i}" for i in range(1, 5)],
+    "2026-12-23_54b-motion": ["2026-12-23_54b-visuel"],
 }
 
 
