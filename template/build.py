@@ -278,6 +278,86 @@ add("2026-12-31_57-visuel", "blue", f'''{scallop("top")}{conf}
 {logo("blue", "left:406px;top:1120px")}''')
 
 
+# ================= Weekly review of 23 Dec 2026 =================
+# 23 Dec v3 (54c): Crème de Batana now 10 000 F
+gifts_c = [("pouch", "Pochette femme", "3 000 F"), ("earbuds", "Écouteurs", "3 000 F"), ("jar", "Crème de Batana", "10 000 F"),
+           ("pot", "Lot de 3 plats isothermes", "17 000 F"), ("bag", "Sac féminin", "21 000 F")]
+gl_c = "".join(f'''<div style="display:flex;align-items:center;gap:26px;background:#fff;border:2px solid #E2E8F0;border-radius:24px;padding:10px 26px 10px 10px">
+<div style="flex:0 0 84px;height:84px;border-radius:18px;background:#EFF6FF;display:flex;align-items:center;justify-content:center">{icon(i,64)}</div>
+<span style="flex:1;font-size:34px;font-weight:500">{n}</span><span style="font-size:38px;font-weight:700;color:#2563EB">{p}</span></div>''' for i, n, p in gifts_c)
+add("2026-12-23_54c-visuel", "light", f'''{logo("light")}<span class="pill lime" style="position:absolute;right:96px;top:144px">Vidéo</span>
+<div style="position:absolute;left:96px;top:262px;display:flex;align-items:center;gap:30px">{icon("gift",110)}<h1 style="font-size:84px">Idées cadeaux</h1></div>
+<p class="sub" style="position:absolute;left:96px;top:392px;font-weight:500;color:#2563EB">jusqu'à 25 000 F</p>
+<div style="position:absolute;left:96px;right:96px;top:490px;display:flex;flex-direction:column;gap:16px">{gl_c}</div>
+<div style="position:absolute;left:96px;right:96px;top:1200px;display:flex;justify-content:space-between;align-items:center">
+<span style="font-size:31px;font-weight:300;color:#334155">Payés à la réception, dans N'Djamena.</span><span class="pill pblue" style="font-weight:700">esouk.shop</span></div>''')
+
+# 26 Dec: weekend deals
+grid("2026-12-26_58-visuel", "Bons plans du week-end", "Week-end", [
+    dict(icon="jar", name="Crème de Batana", shop="Ngarnaye Shop", now=10000, was=16000, pct=38),
+    dict(icon="tube", name="Crème dépilatoire", shop="Ngarnaye Shop", now=6000, was=11000, pct=45),
+    dict(icon="headphones", name="Écouteurs", shop="EST CONNECT GROUP", now=3000, was=5000, pct=40),
+    dict(icon="shoe", name="Chaussures", shop="DINGS SHOPPING", now=15000, was=18000, pct=17),
+], "Paiement à la livraison.")
+
+# 28 Dec: sellers, start 2027 online
+pts2 = ["Ouverte en quelques minutes, avec votre numéro", "Ouverture gratuite", "Vos clients paient à la livraison"]
+lst2 = "".join(f'<div style="display:flex;gap:26px;align-items:center">{icon("check",64)}<span style="font-size:38px;font-weight:400;line-height:1.25">{t}</span></div>' for t in pts2)
+add("2026-12-28_59-visuel", "blue", f'''{scallop("top")}{logo("blue")}<span class="pill lime" style="position:absolute;right:96px;top:144px">Commerçants</span>
+<h1 style="position:absolute;left:96px;top:300px;font-size:100px">En 2027,<br>vendez en ligne</h1>
+<div style="position:absolute;left:96px;right:96px;top:600px;display:flex;flex-direction:column;gap:40px">{lst2}</div>
+<div style="position:absolute;left:96px;top:1010px;font-size:31px;font-weight:300">Votre adresse : <b style="font-weight:700">votre-boutique.esouk.shop</b></div>
+<span class="pill lime" style="position:absolute;left:96px;top:1120px;font-weight:700;height:90px;border-radius:45px;font-size:36px">esouk.shop/fr/ouvrir-boutique</span>''')
+
+
+def price_list(items):
+    return "".join(f'''<div style="display:flex;align-items:center;gap:26px;background:#fff;border:2px solid #E2E8F0;border-radius:24px;padding:10px 26px 10px 10px">
+<div style="flex:0 0 84px;height:84px;border-radius:18px;background:#EFF6FF;display:flex;align-items:center;justify-content:center">{icon(i,64)}</div>
+<span style="flex:1;font-size:34px;font-weight:500">{n}</span><span style="font-size:38px;font-weight:700;color:#2563EB">{p}</span></div>''' for i, n, p in items)
+
+
+# 30 Dec: keep dishes hot for the party (ETS SALEH), sorted by price
+hot = [("bottle", "Bouteille isotherme 1 L", "5 000 F"), ("pot", "3 marmites isothermes", "10 000 F"),
+       ("pot", "Lunch box inox, set de 3", "15 000 F"), ("pot", "3 plats isothermes", "17 000 F"),
+       ("pot", "3 marmites noires", "20 000 F")]
+add("2026-12-30_60-visuel", "light", f'''{logo("light")}<span class="pill lime" style="position:absolute;right:96px;top:144px">Maison</span>
+<h1 style="position:absolute;left:96px;top:262px;font-size:84px">Au chaud pour la fête</h1>
+<p class="sub" style="position:absolute;left:96px;top:372px;font-weight:500;color:#2563EB">Chez ETS SALEH, dès 5 000 F</p>
+<div style="position:absolute;left:96px;right:96px;top:480px;display:flex;flex-direction:column;gap:16px">{price_list(hot)}</div>
+<div style="position:absolute;left:96px;right:96px;top:1200px;display:flex;justify-content:space-between;align-items:center">
+<span style="font-size:31px;font-weight:300;color:#334155">Payés à la réception, dans N'Djamena.</span><span class="pill pblue" style="font-weight:700">esouk.shop</span></div>''')
+
+# 2 Jan: phone accessories from 1 000 F
+grid("2027-01-02_61-visuel", "Accessoires dès 1 000 F", "Petits prix", [
+    dict(icon="charger", name="Chargeur rapide", shop="EST CONNECT GROUP", now=1000, was=1500, pct=33),
+    dict(icon="cable", name="Câble iPhone ou type C", shop="EST CONNECT GROUP", now=2000, was=3000, pct=33),
+    dict(icon="phone", name="Pochette téléphone", shop="EST CONNECT GROUP", now=2500, was=3500, pct=29),
+    dict(icon="charger", name="Tête de chargeur", shop="EST CONNECT GROUP", now=3000, was=4000, pct=25),
+], "Paiement à la livraison.")
+
+# 4 Jan: how delivery works
+steps3 = [("1", "Vous commandez", "la boutique confirme"), ("2", "La boutique livre", "chez vous, dans N'Djamena"), ("3", "Vous payez", "en espèces, à la réception")]
+rows3 = "".join(f'''<div style="display:flex;align-items:center;gap:30px;background:#fff;border:2px solid #E2E8F0;border-radius:28px;padding:26px 30px">
+<div style="flex:0 0 76px;height:76px;border-radius:38px;background:#2563EB;color:#fff;font-size:40px;font-weight:700;display:flex;align-items:center;justify-content:center">{n}</div>
+<div><div style="font-size:42px;font-weight:700;line-height:1.1">{t}</div><div style="font-size:31px;font-weight:300;color:#334155">{d}</div></div></div>''' for n, t, d in steps3)
+add("2027-01-04_62-visuel", "light", f'''{logo("light")}<span class="pill lime" style="position:absolute;right:96px;top:144px">Livraison</span>
+<h1 style="position:absolute;left:96px;top:270px;font-size:88px">Comment se passe<br>la livraison ?</h1>
+<div style="position:absolute;left:96px;right:96px;top:520px;display:flex;flex-direction:column;gap:22px">{rows3}</div>
+<span class="pill pblue" style="position:absolute;left:96px;top:1080px;font-weight:700;height:86px;border-radius:43px;font-size:34px">Livraison 1 000 F</span>
+<div style="position:absolute;left:96px;top:1196px;font-size:31px;color:#2563EB;font-weight:500">Frais affichés avant de valider · esouk.shop</div>''')
+
+# 6 Jan: sellers, 3 steps to start well
+steps4 = [("store", "Ouvrez votre boutique", "Avec votre numéro, en quelques minutes."), ("camera", "Ajoutez vos produits", "3 à 5 photos claires par fiche."),
+          ("phone", "Partagez votre lien", "votre-boutique.esouk.shop")]
+rows4 = "".join(f'''<div style="display:flex;align-items:center;gap:30px;background:#1E293B;border-radius:28px;padding:24px 30px">
+<div style="flex:0 0 110px;height:110px;border-radius:24px;background:#0F172A;display:flex;align-items:center;justify-content:center">{icon(i,80)}</div>
+<div><div style="font-size:42px;font-weight:700;line-height:1.1">{t}</div><div style="font-size:31px;font-weight:300;color:#CBD5E1">{d}</div></div></div>''' for i, t, d in steps4)
+add("2027-01-06_63-visuel", "dark", f'''{logo("dark")}<span class="pill lime" style="position:absolute;right:96px;top:144px">Commerçants</span>
+<h1 style="position:absolute;left:96px;top:280px;font-size:92px">Bien démarrer<br>en 3 étapes</h1>
+<div style="position:absolute;left:96px;right:96px;top:540px;display:flex;flex-direction:column;gap:22px">{rows4}</div>
+<span class="pill lime" style="position:absolute;left:96px;top:1120px;font-weight:700;height:90px;border-radius:45px;font-size:36px">esouk.shop/fr/ouvrir-boutique</span>''')
+
+
 # ---------- render ----------
 def render_png(out, only=()):
     from playwright.sync_api import sync_playwright

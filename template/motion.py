@@ -81,6 +81,14 @@ VIDEOS = {
     # 13 Dec update: ETS SALEH dishes now 17 000 F
     "2026-12-19_51b-motion": [f"2026-12-19_51b-carrousel-{i}" for i in range(1, 5)],
     "2026-12-23_54b-motion": ["2026-12-23_54b-visuel"],
+    # 23 Dec weekly review: Batana at 10 000 F, posts 26 Dec -> 6 Jan
+    "2026-12-23_54c-motion": ["2026-12-23_54c-visuel"],
+    "2026-12-26_58-motion": ["2026-12-26_58-visuel"],
+    "2026-12-28_59-motion": ["2026-12-28_59-visuel"],
+    "2026-12-30_60-motion": ["2026-12-30_60-visuel"],
+    "2027-01-02_61-motion": ["2027-01-02_61-visuel"],
+    "2027-01-04_62-motion": ["2027-01-04_62-visuel"],
+    "2027-01-06_63-motion": ["2027-01-06_63-visuel"],
 }
 
 
