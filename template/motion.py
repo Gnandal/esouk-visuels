@@ -89,6 +89,10 @@ VIDEOS = {
     "2027-01-02_61-motion": ["2027-01-02_61-visuel"],
     "2027-01-04_62-motion": ["2027-01-04_62-visuel"],
     "2027-01-06_63-motion": ["2027-01-06_63-visuel"],
+    # 27 Dec weekly review: 30 Dec replaced (ETS SALEH items offline), posts 8 and 10 Jan
+    "2026-12-30_60b-motion": ["2026-12-30_60b-visuel"],
+    "2027-01-08_64-motion": ["2027-01-08_64-visuel"],
+    "2027-01-10_65-motion": ["2027-01-10_65-visuel"],
 }
 
 

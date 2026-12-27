@@ -358,6 +358,35 @@ add("2027-01-06_63-visuel", "dark", f'''{logo("dark")}<span class="pill lime" st
 <span class="pill lime" style="position:absolute;left:96px;top:1120px;font-weight:700;height:90px;border-radius:45px;font-size:36px">esouk.shop/fr/ouvrir-boutique</span>''')
 
 
+# ================= Weekly review of 27 Dec 2026 =================
+# 30 Dec v2 (60b): ETS SALEH's kitchen items are no longer online -> current deals for New Year's Eve
+grid("2026-12-30_60b-visuel", "Pour le réveillon", "Réveillon", [
+    dict(icon="shoe", name="Chaussures", shop="DINGS SHOPPING", now=15000, was=18000, pct=17),
+    dict(icon="bag", name="Sac féminin", shop="Vêtements", now=21000, was=25000, pct=16),
+    dict(icon="pouch", name="Pochette femme", shop="EST CONNECT GROUP", now=3000, was=5000, pct=40),
+    dict(icon="jar", name="Crème de Batana", shop="Ngarnaye Shop", now=10000, was=16000, pct=38),
+], "Paiement à la livraison.")
+
+# 8 Jan: buyers, ordering is simple
+steps5 = [("1", "Choisissez", "un produit dans une boutique"), ("2", "Commandez", "avec votre numéro de téléphone"), ("3", "Payez", "en espèces, à la réception")]
+rows5 = "".join(f'''<div style="display:flex;align-items:center;gap:30px;background:rgba(255,255,255,.12);border-radius:28px;padding:26px 30px">
+<div style="flex:0 0 76px;height:76px;border-radius:38px;background:#A3E635;color:#0F172A;font-size:40px;font-weight:700;display:flex;align-items:center;justify-content:center">{n}</div>
+<div><div style="font-size:42px;font-weight:700;line-height:1.1">{t}</div><div style="font-size:31px;font-weight:300;opacity:.9">{d}</div></div></div>''' for n, t, d in steps5)
+add("2027-01-08_64-visuel", "blue", f'''{scallop("top")}{logo("blue")}<span class="pill lime" style="position:absolute;right:96px;top:144px">Acheteurs</span>
+<h1 style="position:absolute;left:96px;top:280px;font-size:96px">Commander,<br>c'est simple</h1>
+<div style="position:absolute;left:96px;right:96px;top:540px;display:flex;flex-direction:column;gap:22px">{rows5}</div>
+<div style="position:absolute;left:96px;top:1080px;font-size:31px;font-weight:300">Livraison 1 000 F, affichée avant de valider.</div>
+<span class="pill lime" style="position:absolute;left:96px;top:1160px;font-weight:700;height:90px;border-radius:45px;font-size:36px">esouk.shop</span>''')
+
+# 10 Jan: weekend deals
+grid("2027-01-10_65-visuel", "Bons plans du week-end", "Week-end", [
+    dict(icon="bottle", name="Huile de Batana", shop="Ngarnaye Shop", now=10000, was=13500, pct=26),
+    dict(icon="tube", name="Crème dépilatoire", shop="Ngarnaye Shop", now=6000, was=11000, pct=45),
+    dict(icon="headphones", name="Écouteurs", shop="EST CONNECT GROUP", now=3000, was=5000, pct=40),
+    dict(icon="cable", name="Câble iPhone", shop="EST CONNECT GROUP", now=5000, was=8000, pct=38),
+], "Paiement à la livraison.")
+
+
 # ---------- render ----------
 def render_png(out, only=()):
     from playwright.sync_api import sync_playwright
